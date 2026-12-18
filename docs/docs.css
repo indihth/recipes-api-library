@@ -1,0 +1,123 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+.docs {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.docs h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.docs > p.lead {
+  margin: 0 0 2rem;
+  color: #444;
+}
+
+.docs h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+}
+
+.docs h2:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 1.5rem;
+}
+
+.docs h3 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.5rem;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  font-weight: 600;
+}
+
+.docs p {
+  margin: 0 0 0.75rem;
+}
+
+.docs pre {
+  margin: 0.75rem 0 1rem;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-radius: 6px;
+}
+
+.docs .result {
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  background: #e8f4ea;
+  border-left: 3px solid #2e7d32;
+  border-radius: 0 4px 4px 0;
+}
+
+.docs .result strong {
+  font-weight: 600;
+}
+
+.docs dl.params {
+  margin: 0.5rem 0 0;
+}
+
+.docs dl.params dt {
+  font-family: ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  margin-top: 0.65rem;
+}
+
+.docs dl.params dt:first-child {
+  margin-top: 0;
+}
+
+.docs dl.params dd {
+  margin: 0.2rem 0 0;
+  color: #333;
+}
+
+.docs .syntax {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #666;
+}
+
+.docs .syntax + pre.syntax-line {
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: #eee;
+  color: #111;
+  font-size: 0.9rem;
+}
+
+.docs a {
+  color: #b4441d;
+}
+
+.docs nav.top {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}

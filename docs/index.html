@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Helper reference — page and recipes</title>
+    <link rel="stylesheet" href="docs.css" />
+  </head>
+  <body>
+    <div class="docs">
+      <nav class="top"><a href="../index.html">← Little Pantry</a></nav>
+
+      <h1>Helper reference</h1>
+      <p class="lead">
+        Use <code>page</code> for the screen and <code>recipes</code> for recipe
+        data from the lesson helper file.
+      </p>
+
+      <h2>page</h2>
+      <p>
+        <code>page</code> lets you find parts of the page and change what they
+        show or do when someone clicks.
+      </p>
+
+      <h3>page.get()</h3>
+      <p>
+        Finds one part of the page by its id. The id is the same word you see in
+        the HTML, without a hash.
+      </p>
+      <pre><code>let title = page.get("title");
+title.setText("Hello");</code></pre>
+      <p class="result"><strong>Result:</strong> The part with id <code>title</code> shows the words Hello.</p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>page.get(id)</code></pre>
+      <dl class="params">
+        <dt>id</dt>
+        <dd>A string, such as <code>"title"</code> or <code>"random"</code>.</dd>
+      </dl>
+
+      <h3>setText()</h3>
+      <p>
+        Puts words on the part you got from <code>page.get</code>. Call it on
+        that part, not on <code>page</code> itself.
+      </p>
+      <pre><code>let title = page.get("title");
+title.setText("Hello");</code></pre>
+      <p class="result"><strong>Result:</strong> The title reads Hello.</p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>part.setText(words)</code></pre>
+      <dl class="params">
+        <dt>words</dt>
+        <dd>What should appear on the page. Can be text or a number.</dd>
+      </dl>
+
+      <h3>setImage()</h3>
+      <p>
+        Sets the picture on a photo part you got from <code>page.get</code>. Use
+        <code>data.image</code> when you have a recipe.
+      </p>
+      <pre><code>let photo = page.get("photo");
+photo.setImage("https://cdn.dummyjson.com/recipe-images/1.webp");</code></pre>
+      <p class="result">
+        <strong>Result:</strong> The photo shows that picture.
+      </p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>part.setImage(address)</code></pre>
+      <dl class="params">
+        <dt>address</dt>
+        <dd>
+          The picture address, usually <code>data.image</code> from a recipe.
+        </dd>
+      </dl>
+
+      <h3>onClick()</h3>
+      <p>
+        Runs your function when someone clicks a button (or other clickable
+        part) from <code>page.get</code>. Write the function name only, with no
+        parentheses.
+      </p>
+      <pre><code>let again = page.get("again");
+
+function sayHello() {
+  console.log("Clicked");
+}
+
+again.onClick(sayHello);</code></pre>
+      <p class="result">
+        <strong>Result:</strong> Each click runs <code>sayHello</code> and logs
+        Clicked.
+      </p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>part.onClick(functionName)</code></pre>
+      <dl class="params">
+        <dt>functionName</dt>
+        <dd>
+          The function to run on click. Do not put <code>()</code> after the
+          name here.
+        </dd>
+      </dl>
+
+      <h2>recipes</h2>
+      <p>
+        <code>recipes</code> asks for recipe data from the internet. When the
+        data arrives, it calls the function you give it.
+      </p>
+
+      <h3>recipes.get()</h3>
+      <p>
+        Asks for one recipe by its number, then calls your function. Inside that
+        function, <code>data</code> is the recipe.
+      </p>
+      <pre><code>function showName(data) {
+  let title = page.get("name");
+  title.setText(data.name);
+}
+
+recipes.get(3, showName);</code></pre>
+      <p class="result">
+        <strong>Result:</strong> The name shows Chocolate Chip Cookies (recipe
+        3).
+      </p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>recipes.get(number, functionName)</code></pre>
+      <dl class="params">
+        <dt>number</dt>
+        <dd>The recipe number, from 1 to 50.</dd>
+        <dt>functionName</dt>
+        <dd>
+          Your function. It receives one recipe as <code>data</code>. Useful
+          fields: <code>name</code>, <code>cuisine</code>, <code>difficulty</code>,
+          <code>rating</code>, <code>prepTimeMinutes</code>,
+          <code>cookTimeMinutes</code>, <code>servings</code>,
+          <code>image</code>.
+        </dd>
+      </dl>
+
+      <h3>recipes.random()</h3>
+      <p>
+        Asks for any one recipe, then calls your function the same way as
+        <code>recipes.get</code>.
+      </p>
+      <pre><code>function showName(data) {
+  let title = page.get("name");
+  title.setText(data.name);
+}
+
+recipes.random(showName);</code></pre>
+      <p class="result">
+        <strong>Result:</strong> The name shows whichever recipe arrived (for
+        example Classic Margherita Pizza or Chicken Biryani).
+      </p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>recipes.random(functionName)</code></pre>
+      <dl class="params">
+        <dt>functionName</dt>
+        <dd>
+          Your function. It receives one recipe as <code>data</code>, with the
+          same fields as <code>recipes.get</code>.
+        </dd>
+      </dl>
+
+      <h3>recipes.byMeal()</h3>
+      <p>
+        Asks for every recipe for one meal type, then calls your function with a
+        list. Inside that function, use <code>found[0]</code> for the first
+        recipe in the list.
+      </p>
+      <pre><code>function showFirst(found) {
+  let title = page.get("name");
+  title.setText(found[0].name);
+}
+
+recipes.byMeal("dinner", showFirst);</code></pre>
+      <p class="result">
+        <strong>Result:</strong> The name shows the first dinner recipe in the
+        list (for example Beef and Broccoli Stir-Fry).
+      </p>
+      <p class="syntax">Syntax</p>
+      <pre class="syntax-line"><code>recipes.byMeal(meal, functionName)</code></pre>
+      <dl class="params">
+        <dt>meal</dt>
+        <dd>
+          One meal word: breakfast, lunch, dinner, snack, dessert, appetizer,
+          beverage, or side dish.
+        </dd>
+        <dt>functionName</dt>
+        <dd>
+          Your function. It receives a list of recipes as <code>found</code>.
+          Each item has the same fields as <code>recipes.get</code>. Use
+          <code>found[0]</code> for the first recipe.
+        </dd>
+      </dl>
+    </div>
+  </body>
+</html>

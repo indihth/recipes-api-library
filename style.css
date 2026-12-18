@@ -1,0 +1,142 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #2b1d14;
+  background: #f3efe6;
+}
+
+.site {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.masthead {
+  margin: 0 0 1.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: #2b1d14;
+}
+
+.recipe-card {
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: #fffaf3;
+  box-shadow:
+    0 0 0 1px #eadbc6,
+    0 12px 28px rgba(80, 48, 20, 0.12);
+}
+
+.recipe-card__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #eadbc6;
+}
+
+.recipe-card__body {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.recipe-card__name {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.recipe-card__cuisine {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: #6b5544;
+}
+
+.recipe-card__meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.1rem 0 0;
+  padding: 0;
+  border-block: 1px solid #eadbc6;
+}
+
+.recipe-card__meta > div {
+  padding: 0.65rem 0.25rem;
+  text-align: center;
+}
+
+.recipe-card__meta > div + div {
+  border-inline-start: 1px solid #eadbc6;
+}
+
+.recipe-card__meta dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b5544;
+}
+
+.recipe-card__meta dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.recipe-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #b4441d;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: #93360f;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #2b1d14;
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .recipe-card__meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recipe-card__meta > div:nth-child(3) {
+    border-inline-start: none;
+  }
+
+  .recipe-card__meta > div:nth-child(odd):not(:first-child) {
+    border-inline-start: 1px solid #eadbc6;
+  }
+}

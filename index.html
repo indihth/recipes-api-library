@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Little Pantry</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ids filled from sketch.js: photo, name, cuisine, time, difficulty, servings, rating, random, dessert -->
+    <main class="site">
+      <h1 class="masthead">Little Pantry</h1>
+
+      <article class="recipe-card">
+        <img
+          class="recipe-card__photo"
+          id="photo"
+          src=""
+          alt=""
+          width="640"
+          height="427"
+        />
+        <div class="recipe-card__body">
+          <h2 class="recipe-card__name" id="name"></h2>
+          <p class="recipe-card__cuisine" id="cuisine"></p>
+
+          <dl class="recipe-card__meta">
+            <div>
+              <dt>Time</dt>
+              <dd id="time"></dd>
+            </div>
+            <div>
+              <dt>Level</dt>
+              <dd id="difficulty"></dd>
+            </div>
+            <div>
+              <dt>Servings</dt>
+              <dd id="servings"></dd>
+            </div>
+            <div>
+              <dt>Rating</dt>
+              <dd id="rating"></dd>
+            </div>
+          </dl>
+
+          <div class="recipe-card__actions">
+            <button type="button" class="btn" id="random">Another recipe</button>
+            <button type="button" class="btn" id="dessert">Show a dessert</button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script src="helpers.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>
